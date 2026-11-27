@@ -8,7 +8,8 @@ import {
   Mail,
   LockKeyhole,
 } from "lucide-react";
-    const API = import.meta.env.VITE_API_URL
+
+const API = import.meta.env.VITE_API_URL;
 
 function Login() {
   const API_URL = `${API}/api/auth/login`;
@@ -37,6 +38,8 @@ function Login() {
     setLoading(true);
 
     try {
+      console.log("API URL:", API_URL);
+
       const response = await fetch(API_URL, {
         method: "POST",
         headers: {
@@ -46,7 +49,11 @@ function Login() {
         body: JSON.stringify(formdata),
       });
 
+      console.log("Login status:", response.status);
+
       const data = await response.json();
+
+      console.log("Login response:", data);
 
       if (!response.ok) {
         alert(data.message || "Login unsuccessful");
@@ -56,9 +63,12 @@ function Login() {
       alert(data.message || "Login successful!");
 
       navigate("/fetching");
+
     } catch (error) {
-      console.log(error);
-      alert("Could not connect to the server");
+      console.error("LOGIN ERROR:", error);
+
+      alert("Login Error: " + error.message);
+
     } finally {
       setLoading(false);
     }
@@ -67,6 +77,7 @@ function Login() {
   return (
     <main className="login-container">
       <form className="login-form" onSubmit={handleSubmit}>
+
         <div className="login-heading">
           <div className="login-logo">
             <FileUser size={38} strokeWidth={1.8} />
@@ -107,11 +118,12 @@ function Login() {
             required
           />
         </div>
-           <div className="forgot-password">
-    <Link to="/forgot-password">
-        Forgot Password?
-    </Link>
-</div>
+
+        <div className="forgot-password">
+          <Link to="/forgot-password">
+            Forgot Password?
+          </Link>
+        </div>
 
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
@@ -127,6 +139,7 @@ function Login() {
           Don't have an account?{" "}
           <Link to="/signup">Create Account</Link>
         </p>
+
       </form>
     </main>
   );
