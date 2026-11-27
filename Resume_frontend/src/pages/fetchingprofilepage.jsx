@@ -1,53 +1,52 @@
 
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import "./fetch.css"
-    const API = import.meta.env.VITE_API_URL
-function Fetching(){
-  const navigate = useNavigate()
+import "./fetch.css";
 
-  useEffect(()=>{
-    const fetchprofile = async()=>{
-        try{
-        const response = await fetch(`${API}/api/getprofile/profile`,{
-            method :"GET",
-            credentials:"include"
-        })
-        console.log("Response status:", response.status);
-        const data = await response.json()
-        console.log("Backend response:", data);
-        if(!response.ok){
-             alert("Login failed")
-            navigate("/login")
-            return
+const API = import.meta.env.VITE_API_URL;
+
+function Fetching() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchprofile = async () => {
+      try {
+        const response = await fetch(
+          `${API}/api/getprofile/profile`,
+          {
+            method: "GET",
+            credentials: "include"
+          }
+        );
+
+        const data = await response.json();
+
+        console.log("Profile status:", response.status);
+        console.log("Profile response:", data);
+
+        if (!response.ok) {
+          console.log("Profile authentication failed:", data);
+          navigate("/login", { replace: true });
+          return;
         }
-        navigate("/analyse")
 
+        navigate("/analyse", { replace: true });
 
-    }
-    catch(error){
-        navigate("/login")
-        
-    }
+      } catch (error) {
+        console.error("Profile fetch error:", error);
+        navigate("/login", { replace: true });
+      }
+    };
 
-    }
-    
-    fetchprofile()
-  },[navigate])
+    fetchprofile();
+  }, [navigate]);
 
-
-
-
-
-    return(
-        <div className="fetching">
-
-            <h1>Fetching your profile...</h1>
-
-            <p>Please wait while we load your account.</p>
-
-        </div>
-
-    )
+  return (
+    <div className="fetching">
+      <h1>Fetching your profile...</h1>
+      <p>Please wait while we load your account.</p>
+    </div>
+  );
 }
-export default  Fetching
+
+export default Fetching;
